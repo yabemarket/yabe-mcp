@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "yabe-mcp": {
+      "type": "stdio",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "cwd": "${workspaceFolder}"
+    }
+  }
+}
