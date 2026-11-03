@@ -4,6 +4,7 @@ import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import type { OAuthMetadata } from '@modelcontextprotocol/server';
 import { registerTools } from './tools/register-tools.js';
 import { createSupabaseTokenVerifier } from './lib/supabase-auth.js';
+import { createPostgrestClient } from './lib/yabe-api.js';
 
 function requiredEnv(name: string): string {
   const value = process.env[name];
@@ -60,9 +61,17 @@ const app = createMcpExpressApp({
   allowedHosts: [mcpServerUrl.hostname],
 });
 const nodeHandler = toNodeHandler(
-  createMcpHandler(() => {
+  createMcpHandler(({ authInfo }) => {
     const server = new McpServer({ name: 'yabe-mcp', version: '0.1.0' });
-    registerTools(server);
+    registerTools(server, {
+      postgrest: authInfo
+        ? createPostgrestClient({
+            supabaseUrl,
+            publishableKey: supabasePublishableKey,
+            accessToken: authInfo.token,
+          })
+        : undefined,
+    });
     return server;
   }),
 );
