@@ -27,13 +27,40 @@ test('accepts a verified token for this MCP resource', () => {
   assert.equal(authInfo.resource?.href, resource.href);
 });
 
+test('accepts a Supabase OAuth token with aud authenticated and a client_id', () => {
+  const authInfo = authInfoFromSupabaseClaims(
+    'oauth-token',
+    { aud: 'authenticated', client_id: 'muse', exp: nowSeconds + 60, iss: issuer, sub: 'user-id' },
+    issuer,
+    resource,
+    nowSeconds,
+  );
+
+  assert.equal(authInfo.clientId, 'muse');
+});
+
+test('rejects a web session token without a client_id', () => {
+  assert.throws(
+    () =>
+      authInfoFromSupabaseClaims(
+        'session-token',
+        { aud: 'authenticated', exp: nowSeconds + 60, iss: issuer, sub: 'user-id' },
+        issuer,
+        resource,
+        nowSeconds,
+      ),
+    OAuthError,
+  );
+});
+
 test('rejects a token with a different audience', () => {
   assert.throws(
     () =>
       authInfoFromSupabaseClaims(
         'verified-token',
         {
-          aud: 'authenticated',
+          aud: 'https://other.example.com/mcp',
+          client_id: 'agent-client',
           exp: nowSeconds + 60,
           iss: issuer,
           sub: 'user-id',

@@ -21,11 +21,15 @@ export function authInfoFromSupabaseClaims(
   nowSeconds = Math.floor(Date.now() / 1000),
 ): AuthInfo {
   const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+  // Supabase OAuth tokens carry aud "authenticated" (no resource indicators) plus client_id; web sessions lack client_id.
+  const audienceOk =
+    audiences.includes(resource.href) ||
+    (audiences.includes('authenticated') && typeof claims.client_id === 'string');
 
   if (
     typeof claims.sub !== 'string' ||
     claims.iss !== issuer ||
-    !audiences.includes(resource.href) ||
+    !audienceOk ||
     typeof claims.exp !== 'number' ||
     claims.exp <= nowSeconds
   ) {
