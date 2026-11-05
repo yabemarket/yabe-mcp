@@ -22,6 +22,9 @@ function fakeClient(rows: unknown[], total: number | null) {
       calls.push({ params, pagination });
       return { rows, total };
     },
+    async insert() {
+      throw new Error('unexpected insert');
+    },
   };
   return { client, calls };
 }

@@ -13,6 +13,7 @@ export type PostgrestResult = {
 
 export type PostgrestClient = {
   select(table: string, params: URLSearchParams, pagination?: { limit: number; offset: number }): Promise<PostgrestResult>;
+  insert(table: string, row: Record<string, unknown>, select: string): Promise<unknown>;
 };
 
 export type PostgrestClientOptions = {
@@ -87,6 +88,47 @@ export function createPostgrestClient(options: PostgrestClientOptions): Postgres
       }
 
       return { rows, total: parseContentRangeTotal(response.headers.get('content-range')) };
+    },
+
+    async insert(table, row, select) {
+      const url = new URL(`${baseUrl}/rest/v1/${encodeURIComponent(table)}`);
+      url.searchParams.set('select', select);
+
+      let response: Response;
+      try {
+        response = await doFetch(url, {
+          method: 'POST',
+          headers: {
+            apikey: options.publishableKey,
+            Authorization: `Bearer ${options.accessToken}`,
+            Accept: 'application/vnd.pgrst.object+json',
+            'Content-Type': 'application/json',
+            Prefer: 'return=representation',
+          },
+          body: JSON.stringify(row),
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+      } catch (error) {
+        const timedOut = error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError');
+        console.error(`yabe-api: insert into ${table} failed: ${timedOut ? 'timeout' : 'network error'}`);
+        throw new YabeApiError(
+          timedOut ? 'The Yabe backend timed out. Try again.' : 'The Yabe backend could not be reached. Try again.',
+        );
+      }
+
+      if (!response.ok) {
+        console.error(`yabe-api: insert into ${table} returned HTTP ${response.status}`);
+        if (response.status === 401 || response.status === 403) {
+          throw new YabeApiError('The Yabe backend rejected your credentials. Sign in again.');
+        }
+        throw new YabeApiError(`The Yabe backend returned an error (HTTP ${response.status}).`);
+      }
+
+      try {
+        return await response.json();
+      } catch {
+        throw new YabeApiError('The Yabe backend returned an unreadable response.');
+      }
     },
   };
 }
