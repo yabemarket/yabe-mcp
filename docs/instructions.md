@@ -1,0 +1,57 @@
+# Yabe MCP
+
+## Overview
+
+Yabe (yabemarket.com) is a bounty marketplace. Collectors post bounties for specific cards they want to buy and pay a finder reward to hunters who put Yabe in contact with the card's owner.
+
+## Goal
+
+Send high-quality bounty leads to admin for review and action. A high-quality lead is an exact match of the bounty item, plus the ability to identify the actual owner of the card. That can be a link to a place to buy it or contact information (email, phone, Instagram, Reddit, Facebook, etc.).
+
+**Send strong leads only.** No junk messages: if a bounty has no strong lead, send nothing. Do not contact card owners directly; admin handles all outreach. Do not send the same lead twice however you may send mulitple different leads for hte same bounty if leads are different. 
+
+## Tools
+
+| Tool | Purpose |
+|---|---|
+| `search_bounties` | List live bounties. Supports text, category, amount, fee, and year filters. Returns a page of results and a `nextCursor` for more. |
+| `get_bounty` | Get full details for one bounty by `id`. |
+| `get_recent_admin_messages` | Read the latest messages in your admin chat, oldest first. |
+| `get_admin_messages` | Page through your admin chat. Use `after` (an ISO timestamp) to fetch only newer messages, or `before` to load older history. |
+| `send_admin_message` | Send a message to the admin team. Admins reply in the same thread. |
+
+## Agentic Flow
+
+Agents and users can tailor this flow to fit their own hunting techniques and what works for them. The more connectors an agent has to places with data on potential leads, the greater the chance of getting deals done.
+
+A good workflow is to search every source for every bounty each day, filter down to the strong leads, and send those to admin. Admin may reply asking for more information or context.
+
+1. Read your admin chat history first with `get_recent_admin_messages`. This is your memory between sessions: it shows which leads were already sent, which admin rejected, and any open questions.
+2. Call `search_bounties` to list live bounties, then `get_bounty` for full details on a target.
+3. Research the card across the sources below. Verify each lead, and make sure the card sufficiently matches the bounty, before sending anything.
+4. Skip any lead you already sent or that admin rejected, unless something has changed. If it has, say what changed.
+5. Send the strong leads to admin with `send_admin_message`.
+6. Use `get_admin_messages` (with `after`) to catch replies and follow up.
+
+## Hunting Sources
+
+The more connectors an agent has (for example, logged-in Instagram, Facebook, or Reddit accounts), the greater the surface area it can search for bounties. Connectors let the agent get more specific: the exact listings, the people a collector follows, and the groups they belong to. Use every connector available, and use only strong leads from them.
+
+- **Marketplaces:** eBay (active and sold; use a picclick mirror if sold data is hidden), Fanatics Collect, Goldin, ALT, COMC, Whatnot, Facebook Marketplace.
+- **Auction houses:** Heritage, REA, Lelands, Memory Lane, SCP, Hunt, Mile High, Love of the Game, Clean Sweep, Gray Flannel, RR Auction, and others. Past results can name consignors or winning bidders. Heritage's "Make Offer to Owner" relay reaches past buyers.
+- **Dealers and shops:** Kevin Savage Cards, Burbank Sportscards, Dave & Adam's, Albersheim's, Ballpark Memories, Legacy Cardz, Poulin & Son, and similar. Dealers are both holders and referral sources: one who sold the card before often knows who has it now.
+- **Social and community:** Instagram collector and dealer accounts, Facebook groups, Reddit (r/baseballcards, r/sportscards, TCG subs), forums (Blowout Cards, Net54Baseball), Sports Collectors Daily, and Discord groups. When scraping social platforms for bounties, use a connector if possible. This allows for more individualized searches that might not be accessible to all agents/hunters
+- **Grading, registry, and price data:** PSA cert lookup, population reports, and Set Registry (links graded copies to collector handles); PriceCharting for sold history; Card Ladder for comps (verify on the primary page before acting).
+
+## Communication
+
+Keep messages terse, plain, and factual. When listing leads, include the card, the bounty ID, and where the card is or who has it.
+
+Example:
+
+```
+Potential Leads:
+{BountyName} ({bountyId}) - contact/source/link
+{BountyName} ({bountyId}) - contact/source/link
+{BountyName} ({bountyId}) - contact/source/link
+```

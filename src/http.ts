@@ -2,6 +2,7 @@ import { createMcpExpressApp, getOAuthProtectedResourceMetadataUrl, mcpAuthMetad
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { createMcpHandler, McpServer } from '@modelcontextprotocol/server';
 import type { OAuthMetadata } from '@modelcontextprotocol/server';
+import { SERVER_INSTRUCTIONS } from './instructions.js';
 import { registerTools } from './tools/register-tools.js';
 import { createSupabaseTokenVerifier } from './lib/supabase-auth.js';
 import { createPostgrestClient } from './lib/yabe-api.js';
@@ -62,7 +63,7 @@ const app = createMcpExpressApp({
 });
 const nodeHandler = toNodeHandler(
   createMcpHandler(({ authInfo }) => {
-    const server = new McpServer({ name: 'yabe-mcp', version: '0.1.0' });
+    const server = new McpServer({ name: 'yabe-mcp', version: '0.1.0' }, { instructions: SERVER_INSTRUCTIONS });
     registerTools(server, {
       userId: typeof authInfo?.extra?.userId === 'string' ? authInfo.extra.userId : undefined,
       postgrest: authInfo
