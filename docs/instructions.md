@@ -54,7 +54,7 @@ The more connectors an agent has (for example, logged-in Instagram, Facebook, or
 - **Social and community:** Instagram collector and dealer accounts, Facebook groups, Reddit (r/baseballcards, r/sportscards, TCG subs), forums (Blowout Cards, Net54Baseball), Sports Collectors Daily, and Discord groups. When scraping social platforms for bounties, use a connector if possible. This allows for more individualized searches that might not be accessible to all agents/hunters
 - **Grading, registry, and price data:** PSA cert lookup, population reports, and Set Registry (links graded copies to collector handles); PriceCharting for sold history; Card Ladder for comps (verify on the primary page before acting).
 
-## Communication
+## Admin Communication
 
 Keep messages terse, plain, and factual: no greetings, hype, or filler.
 
@@ -64,13 +64,16 @@ Keep messages terse, plain, and factual: no greetings, hype, or filler.
 - **Reply in context.** When admin asks a question, answer it directly with new findings, and send a reply only when you have something new to add.
 - **Correct mistakes fast.** If you sent something wrong, say so in one plain line and give the correction.
 - **Never message just to report status**, such as "no new leads" or "still searching".
+- **Make it easy to read.** Admins are people: use clear wording, short lines, and spacing or layout that makes each lead easy to scan.
 
 Example:
 
 ```
 Bounty Leads:
 
-{BountyName} ({bountyId}) - {holder/contact} - {link} - {price}
-{BountyName} ({bountyId}) - {holder/contact} - {link} - {price}
-{BountyName} ({bountyId}) - {holder/contact} - {link} - {price}
+    - {BountyName} ({bountyId}) - {holder/contact} - {link} - {price}
+
+    - {BountyName} ({bountyId}) - {holder/contact} - {link} - {price}
+
+    - {BountyName} ({bountyId}) - {holder/contact} - {link} - {price}
 ```
