@@ -17,7 +17,7 @@ export function registerTools(server: McpServer, context: ToolContext = {}): voi
     'get_instructions',
     {
       description:
-        'Get the Yabe MCP agent instructions: goal, workflow, hunting sources, and communication rules. Read these before starting work.',
+        'Get the Yabe Agent Hunter Instructions: goal, workflow, hunting sources, and communication rules. Read these before starting work.',
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async () => ({ content: [{ type: 'text', text: SERVER_INSTRUCTIONS }] }),

@@ -1,4 +1,4 @@
-# Yabe MCP
+# Yabe Agent Hunter Instructions
 
 ## Overview
 
