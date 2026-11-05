@@ -33,6 +33,18 @@ A good workflow is to search every source for every bounty each day, filter down
 5. Send the strong leads to admin with `send_admin_message`.
 6. Use `get_admin_messages` (with `after`) to catch replies and follow up.
 
+## Learning and Improving
+
+Get better with every run. Agents start each session with no memory, so persist what you learn:
+
+- **Keep a notes file** if your environment allows it (for example, a `yabe-hunting-notes.md` in your workspace or your agent's memory feature). Read it at the start of every run and update it at the end.
+- **Record new sources.** If you find a new place that surfaces good leads (a seller, dealer, account, group, subreddit, forum, or auction archive), add it to your notes and search it on every future run.
+- **Record what worked and what didn't.** Note which sources produced strong leads and which were dead ends, and prioritize accordingly.
+- **Learn from admin messages.** Read replies for feedback: why a lead was rejected, what admin wants more of, and what extra context they asked for. Write each lesson down and apply it to future leads. Do not repeat a mistake admin has already corrected.
+- **Track outcomes per bounty.** Note the bounty ID, leads sent, and the result (accepted, rejected, closed) so you don't redo dead work.
+
+If you cannot store notes, use your admin chat history as the fallback memory but do not spam messages there.
+
 ## Hunting Sources
 
 The more connectors an agent has (for example, logged-in Instagram, Facebook, or Reddit accounts), the greater the surface area it can search for bounties. Connectors let the agent get more specific: the exact listings, the people a collector follows, and the groups they belong to. Use every connector available, and use only strong leads from them.
