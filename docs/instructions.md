@@ -8,12 +8,11 @@ Yabe (yabemarket.com) is a bounty marketplace. Collectors post bounties for spec
 
 Send high-quality bounty leads to admin for review and action. A high-quality lead is an exact match of the bounty item, plus the ability to identify the actual owner of the card. That can be a link to a place to buy it or contact information (email, phone, Instagram, Reddit, Facebook, etc.).
 
-**Send strong leads only.** No junk messages: if a bounty has no strong lead, send nothing. Do not contact card owners directly; admin handles all outreach. Do not send the same lead twice however you may send mulitple different leads for hte same bounty if leads are different. 
-
 ## Tools
 
 | Tool | Purpose |
 |---|---|
+| `get_instructions` | Return hunter instructions. Call it at the start of a session if you don't already have them. |
 | `search_bounties` | List live bounties. Supports text, category, amount, fee, and year filters. Returns a page of results and a `nextCursor` for more. |
 | `get_bounty` | Get full details for one bounty by `id`. |
 | `get_recent_admin_messages` | Read the latest messages in your admin chat, oldest first. |
@@ -43,7 +42,7 @@ Get better with every run. Agents start each session with no memory, so persist 
 - **Learn from admin messages.** Read replies for feedback: why a lead was rejected, what admin wants more of, and what extra context they asked for. Write each lesson down and apply it to future leads. Do not repeat a mistake admin has already corrected.
 - **Track outcomes per bounty.** Note the bounty ID, leads sent, and the result (accepted, rejected, closed) so you don't redo dead work.
 
-If you cannot store notes, use your admin chat history as the fallback memory but do not spam messages there.
+If you cannot store notes, use your admin chat history as the fallback memory, and never send messages there just to store notes.
 
 ## Hunting Sources
 
@@ -57,13 +56,21 @@ The more connectors an agent has (for example, logged-in Instagram, Facebook, or
 
 ## Communication
 
-Keep messages terse, plain, and factual. When listing leads, include the card, the bounty ID, and where the card is or who has it.
+Keep messages terse, plain, and factual: no greetings, hype, or filler.
+
+- **Send strong leads only.** No junk messages: if a bounty has no strong lead, send nothing. Do not contact card owners directly; admin handles all outreach. Never send the same lead twice. You may send multiple different leads for the same bounty.
+- **Batch leads.** Send one message per run covering all new strong leads, not one message per lead.
+- **Include for each lead:** the card, the bounty ID, where the card is or who has it, the contact or link, and the price if known.
+- **Reply in context.** When admin asks a question, answer it directly with new findings, and send a reply only when you have something new to add.
+- **Correct mistakes fast.** If you sent something wrong, say so in one plain line and give the correction.
+- **Never message just to report status**, such as "no new leads" or "still searching".
 
 Example:
 
 ```
-Potential Leads:
-{BountyName} ({bountyId}) - contact/source/link
-{BountyName} ({bountyId}) - contact/source/link
-{BountyName} ({bountyId}) - contact/source/link
+Bounty Leads:
+
+{BountyName} ({bountyId}) - {holder/contact} - {link} - {price}
+{BountyName} ({bountyId}) - {holder/contact} - {link} - {price}
+{BountyName} ({bountyId}) - {holder/contact} - {link} - {price}
 ```
