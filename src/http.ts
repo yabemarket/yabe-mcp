@@ -64,6 +64,7 @@ const nodeHandler = toNodeHandler(
   createMcpHandler(({ authInfo }) => {
     const server = new McpServer({ name: 'yabe-mcp', version: '0.1.0' });
     registerTools(server, {
+      userId: typeof authInfo?.extra?.userId === 'string' ? authInfo.extra.userId : undefined,
       postgrest: authInfo
         ? createPostgrestClient({
             supabaseUrl,

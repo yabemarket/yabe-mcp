@@ -45,6 +45,7 @@ export function authInfoFromSupabaseClaims(
     scopes: [],
     expiresAt: claims.exp,
     resource,
+    extra: { userId: claims.sub },
   };
 }
 
