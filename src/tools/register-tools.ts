@@ -2,12 +2,14 @@ import { McpServer } from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import type { PostgrestClient } from '../lib/yabe-api.js';
 import { registerBountyTools } from './bounties.js';
+import { registerBountyLeadTools } from './bounty-leads.js';
 import { registerAdminChatTools } from './admin-chat.js';
 import { SERVER_INSTRUCTIONS } from '../instructions.js';
 
 export type ToolContext = {
-  // Present only for authenticated HTTP requests; scoped to the caller's token.
   postgrest?: PostgrestClient;
+  accessToken?: string;
+  yabeApiBaseUrl?: string;
   // Supabase auth user id (token sub) of the caller.
   userId?: string;
 };
@@ -28,5 +30,11 @@ export function registerTools(server: McpServer, context: ToolContext = {}): voi
     if (context.userId) {
       registerAdminChatTools(server, context.postgrest, context.userId);
     }
+  }
+  if (context.accessToken) {
+    registerBountyLeadTools(server, {
+      accessToken: context.accessToken,
+      ...(context.yabeApiBaseUrl ? { apiBaseUrl: context.yabeApiBaseUrl } : {}),
+    });
   }
 }
