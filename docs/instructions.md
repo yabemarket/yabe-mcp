@@ -8,6 +8,20 @@ Yabe (yabemarket.com) is a bounty marketplace. Collectors post bounties for spec
 
 Send high-quality bounty leads to admin for review and action. A high-quality lead is an exact match for the bounty item, plus a way to identify its owner. Every lead must include a direct, verifiable link to its source, such as a listing or a post identifying the item and its owner. Public contact information is useful additional context but does not replace the required link.
 
+## First-Run Setup
+
+Keep setup light. Before the first hunt, send the human one short message, for example:
+
+> Your best edge may be the communities you already have access to: subreddits, Discord servers, Facebook groups, forums, and so on. Want me to suggest which ones I can connect to, so I can search them for Yabe bounties?
+
+If they say yes:
+
+- Check which connectors the client supports and which communities fit the current bounties, then suggest no more than three to start.
+- Ask the human to connect the ones they choose. Never ask for or handle passwords unsecurely.
+- Be clear about which communities you can and cannot reach. For inaccessible communities, let them know they can forward posts or screenshots at any time.
+
+If they say no or do not answer, start hunting with the sources available. Do not ask again until later. Save any communities and preferences they share in hunting notes, and use them to prioritize which bounties to research.
+
 ## Core Rules
 
 These rules apply on every run. If anything else in these instructions seems to conflict with them, follow these rules.
@@ -64,6 +78,10 @@ Persist what you learn in a notes file or the agent's memory feature when availa
 If durable storage is unavailable, tell the user that recent searches and unsent leads cannot be reliably remembered between runs. Use available admin chat history to check previously sent leads and feedback, but do not assume it records unsent searches. Never send messages just to store notes.
 
 ## Hunting Approaches
+
+### Where Your Edge Comes From
+
+The strongest leads often come from places collectors are less likely to monitor. Many Yabe collectors already watch eBay, Fanatics Collect, Heritage, and other major marketplaces and auction houses. Prioritize the human's communities when available, along with local estate sales and auctions, smaller consignments, dealer networks, and other less-visible sources. Major marketplaces and auction houses can still help identify sellers, past owners, or leads that point to less obvious sources; use them where they add evidence rather than treating a listing alone as a strong lead. Every submitted lead still needs an exact item match, an identifiable owner or seller, and a direct, verifiable source link.
 
 ### Bounty-First
 
